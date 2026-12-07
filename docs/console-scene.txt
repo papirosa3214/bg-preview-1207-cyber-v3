@@ -1,0 +1,65 @@
+BG-CRM · v3 «От заявки до гарантии» — headless-проверка
+==================================================================
+Время: 2026-12-07 09:29 MSK
+Браузер: Chromium 155.0.8059.84, headless=new, WebGL через SwiftShader
+Страница: file:///home/maksim/.openmausbot/task-workspaces/ccf71ead-bf29-40a6-a5e9-3ec27e36df05/41744d05-2cb5-4720-af68-d647fc3f4afe/bg-guarantee-hero-v3.html
+Разрешение: 1440×810; мобилка 390×844; отдельно prefers-reduced-motion
+
+ИТОГ: PASS — 0 ошибок, 0 предупреждений, 0 упавших запросов
+
+КОНСОЛЬ
+------------------------------------------------------------------
+desktop: messages 0, errors 0, warnings 0, pageerrors 0, failed 0
+mobile : messages 0, errors 0, warnings 0, pageerrors 0, failed 0
+reduced: messages 0, errors 0, warnings 0, pageerrors 0, failed 0
+
+DESKTOP 1440×810 · THREE.JS
+------------------------------------------------------------------
+[ok] mode=scene, canvas=1440×810, preloader removed=True
+[ok] fonts: Playfair=True, Golos=True, JetBrains Mono=True
+[ok] «портал» в тексте: False (ожидается False)
+[ok] 5 позиций: p=0.06, p=0.38, p=0.58, p=0.72, p=0.99
+[ok] 5 кадров различаются: True
+     desktop-1  c0acf0374d441c9a42a6f730007273b1
+     desktop-2  5c1dee5701af48b5f15b821ef51d826f
+     desktop-3  f99d1d19203db0004598018da910f2a7
+     desktop-4  5676c58d5e932dd7de045a8b379720a8
+     desktop-5  b1b6cafb831368f23c7411b54487d28c
+[ok] конец сцены: scrollY=3402, progress=0.9994, сцена снизу=810 px
+[ok] финал: stage=Гарантия, clock=00:47, CTA opacity=1
+[ok] rAF остановлен вне вьюпорта: renders 19 → 19
+
+MOBILE 390×844 · VIDEO FALLBACK
+------------------------------------------------------------------
+[ok] fallback=True, canvas=none, video=block, rect=390×488
+[ok] видео: readyState=4, paused=False, currentTime=4.28 s, poster=True, source=True
+[ok] scrollWidth=390 / innerWidth=390, overflowX=False
+[ok] scrollHeight=1523, скролл вниз → 679, outro=True
+[ok] «портал»: False
+
+PREFERS-REDUCED-MOTION
+------------------------------------------------------------------
+[ok] fallback=True, video=block, canvas=none, readyState=4, paused=False
+
+3D-СЦЕНА
+------------------------------------------------------------------
+three.js 0.187.0, PerspectiveCamera 34°, EffectComposer + BokehPass + OutputPass
+Один DirectionalLight с тенями 2048², HemisphereLight, RoomEnvironment, PMREM
+MeshPhysicalMaterial: карта бумаги 1024×1448, bump-волокно, clearcoat; стол с отражением окружения
+DPR = min(devicePixelRatio, 2); rAF только при движении и во вьюпорте
+
+ВИДЕО
+------------------------------------------------------------------
+bg-guarantee-v3.mp4 · H.264 High 3.2 · 1440×810 · 30 fps · 204 кадра · 6,8 с · 750 456 байт · без звука · loop
+poster-v3.jpg · 1440×810 · 51 835 байт
+
+СЫРЫЕ ДАННЫЕ
+------------------------------------------------------------------
+console: []
+consoleErrors: []
+consoleWarnings: []
+pageErrors: []
+failedRequests: []
+
+Полный JSON: test-v3.json
+Повторить: node test-v3.js

@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="cyber">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Банковская гарантия за 47 минут — без залога и визита в банк</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314120F'/%3E%3Ctext x='16' y='23' font-family='Helvetica,sans-serif' font-weight='bold' font-size='15' fill='%23EDE7DB' text-anchor='middle'%3EБГ%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Банковская гарантия, кредит и расчётный счёт под контракты 44-ФЗ и 223-ФЗ. Одна заявка уходит сразу в девять банков. Без залога, без отделения.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* ============================================================
+     КОНЦЕПТ 01 · КИБЕР-БЮРОКРАТИЯ · v3 «ПЕЧАТНЫЙ ЛИСТ»
+     Смысл: бумажную волокиту берём на себя. Штамп — на гарантии
+     клиента, а не на нашем софте. Экран — оттиск, не интерфейс.
+     Слои: бумага → документ → типографика → аннотации.
+     ============================================================ */
+
+  :root {
+    --paper: #EDE7DB;
+    --paper-deep: #E2DAC8;
+    --paper-dark: #D5CAB4;
+    --panel: #F2ECDF;
+    --ink: #14120F;
+    --ink-soft: #353026;
+    --muted: #6B6150;
+    --rule: #BFB39B;
+    --accent: #D0271A;
+    --accent-deep: #A21B11;
+    --accent-ink: #F6EEDF;
+    --ochre: #7E5F24;
+    --green-grey: #5C6A56;
+    --gutter: clamp(18px, 4.3vw, 62px);
+    --d1: clamp(54px, calc((100vw - 520px) / 5.5), 166px);
+    --d2: clamp(30px, 6.4vw, 92px);
+    --d3: clamp(36px, 5.6vw, 81px);
+  }
+
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ---------- фактура: четыре слоя, а не один градиент ---------- */
+  .fiber {
+    position: fixed; inset: 0; z-index: 58; pointer-events: none;
+    opacity: .5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23f)' opacity='.42'/%3E%3C/svg%3E");
+    background-size: 420px 420px;
+  }
+  .moire {
+    position: fixed; inset: 0; z-index: 57; pointer-events: none;
+    opacity: .5;
+    background-image: repeating-linear-gradient(46deg,
+      rgba(20,18,15,.028) 0 1px, transparent 1px 4px);
+  }
+  .xerox {
+    position: fixed; inset: 0; z-index: 57; pointer-events: none;
+    opacity: .38; mix-blend-mode: multiply;
+    background-image: repeating-linear-gradient(to bottom,
+      rgba(20,18,15,.045) 0 1px, transparent 1px 4px);
+  }
+  .sheet-edge {
+    position: fixed; inset: 0; z-index: 56; pointer-events: none;
+    box-shadow: inset 0 0 150px rgba(60,48,26,.13), inset 0 0 30px rgba(60,48,26,.06);
+  }
+  .halftone {
+    background-image: radial-gradient(currentColor .9px, transparent 1.15px);
+    background-size: 4px 4px;
+  }
+
+  /* ---------- типографика ---------- */
+  .mono { font-family: var(--font-mono); }
+  .tnum { font-variant-numeric: tabular-nums lining-nums; }
+  .eyebrow, .kicker, .label, .aside, .foot, .masthead, .formline {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+  }
+  .demo {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 8px; font-weight: 700; letter-spacing: .14em;
+    line-height: 1; padding: 3px 5px 2px;
+    color: var(--accent-deep);
+    border: 1px solid currentColor;
+    vertical-align: .18em;
+    white-space: nowrap;
+  }
+  .demo--ink { color: var(--muted); }
+
+  /* ---------- регистрационные метки ---------- */
+  .reg { position: fixed; width: 26px; height: 26px; z-index: 55; pointer-events: none; opacity: .55; }
+  .reg::before, .reg::after { content: ""; position: absolute; background: var(--ink); }
+  .reg::before { width: 100%; height: 1px; top: 50%; }
+  .reg::after { height: 100%; width: 1px; left: 50%; }
+  .reg--tl { top: 10px; left: 10px; }
+  .reg--tr { top: 10px; right: 10px; }
+  .reg--bl { bottom: 10px; left: 10px; }
+  .reg--br { bottom: 10px; right: 10px; }
+
+  /* ---------- шапка ---------- */
+  .masthead {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 18px;
+    padding: 14px var(--gutter) 12px;
+    border-bottom: 1px solid var(--ink);
+    position: relative; z-index: 10;
+    background: var(--paper);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand .mark {
+    display: grid; place-items: center; width: 34px; height: 34px;
+    background: var(--ink); color: var(--paper);
+    font: 700 12px var(--font-mono); letter-spacing: 0;
+  }
+  .brand b { font: 800 18px/1 var(--font-mono); letter-spacing: -.06em; }
+  .brand small {
+    display: block; margin-top: 4px;
+    font: 500 8px/1 var(--font-mono); letter-spacing: .16em;
+    text-transform: uppercase; color: var(--muted);
+    white-space: nowrap;
+  }
+  .nav {
+    display: flex; gap: clamp(12px, 2.2vw, 30px);
+    font-size: 10px; font-weight: 500; letter-spacing: .13em;
+  }
+  .nav a { position: relative; padding-block: 3px; color: var(--ink-soft); }
+  .nav a::after {
+    content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left;
+    transition: transform .3s var(--ease-out);
+  }
+  .nav a:hover::after { transform: scaleX(1); }
+  .nav a:hover { color: var(--ink); }
+  .auth {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 9.5px; font-weight: 500; letter-spacing: .1em;
+  }
+  .auth .inn { color: var(--muted); border: 1px solid var(--rule); padding: 7px 9px; }
+  .auth .login { background: var(--ink); color: var(--paper); padding: 8px 13px; }
+  .auth .login:hover { background: var(--accent); }
+
+  .formline {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 6px var(--gutter);
+    border-bottom: 1px solid var(--rule);
+    font-size: 8px; letter-spacing: .16em; color: var(--muted);
+    background: var(--paper-deep);
+  }
+  .formline b { color: var(--ink); font-weight: 700; }
+  .formline .dot { color: var(--accent); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    padding: clamp(16px, 1.8vw, 26px) var(--gutter) 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  .hero__side {
+    position: absolute; left: 7px; top: 0; bottom: 0;
+    display: flex; align-items: center; justify-content: center;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font: 500 8px/1 var(--font-mono); letter-spacing: .32em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .hero__title { position: relative; }
+  .hero__title h1 { margin: 0; }
+  .h1-l1, .h1-l2, .h1-l3 { display: block; }
+  .h1-l1 {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: var(--d1);
+    line-height: .8;
+    letter-spacing: -.073em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-shadow: .018em .014em 0 rgba(208,39,26,.42);
+  }
+  .h1-l2 {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: var(--d2);
+    line-height: .88;
+    letter-spacing: -.058em;
+    text-transform: uppercase;
+    margin-top: .015em;
+    white-space: nowrap;
+  }
+  .h1-l2 .knock {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    padding: .015em .07em .035em;
+    margin-left: .16em;
+    margin-right: .02em;
+    box-shadow: .012em .01em 0 var(--accent);
+  }
+  .h1-l3 {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: var(--d3);
+    line-height: .92;
+    letter-spacing: -.028em;
+    color: var(--accent);
+    margin-top: .045em;
+  }
+  .h1-l3 .em { color: var(--ink); }
+
+  .hero__eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 12px;
+    font-size: 9.5px; letter-spacing: .18em; color: var(--ink-soft);
+  }
+  .hero__eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--accent); }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+    gap: clamp(22px, 4vw, 58px);
+    align-items: start;
+    padding-top: clamp(14px, 1.8vw, 24px);
+  }
+  .hero__main { min-width: 0; }
+  .hero__copy { max-width: 54ch; padding-top: 14px; }
+  .hero__lede {
+    font-size: clamp(15px, 1.25vw, 18px);
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .hero__lede b { color: var(--ink); font-weight: 600; }
+  .hero__actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+    margin-top: 22px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    min-height: 50px; padding: 0 22px;
+    font: 700 10.5px var(--font-mono);
+    letter-spacing: .13em; text-transform: uppercase;
+    border: 1px solid var(--ink);
+    transition: background .16s linear, color .16s linear, border-color .16s linear, transform .2s var(--ease-out);
+  }
+  .btn--primary { background: var(--ink); color: var(--paper); }
+  .btn--primary:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: translateY(-2px); }
+  .btn--ghost { color: var(--ink); border-color: var(--rule); }
+  .btn--ghost:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .btn .arr { font-family: var(--font-sans); font-size: 16px; line-height: 1; }
+  .hero__micro {
+    margin-top: 10px;
+    font: 500 8.5px/1.5 var(--font-mono);
+    letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* ---------- постер: кадр «печать и штамп» ---------- */
+  .poster { width: 100%; max-width: 360px; margin-left: auto; }
+  .poster__gate {
+    position: relative;
+    aspect-ratio: 4 / 4.55;
+    background: radial-gradient(120% 90% at 28% 16%, #322d25 0%, #191611 48%, #080706 100%);
+    overflow: hidden;
+    box-shadow: 0 1px 0 rgba(0,0,0,.35), 0 20px 44px -18px rgba(18,16,12,.55);
+  }
+  .poster__gate::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,.055) .55px, transparent .8px);
+    background-size: 3px 3px; opacity: .55; mix-blend-mode: screen;
+  }
+  .poster__sweep {
+    position: absolute; inset: 0;
+    background: linear-gradient(118deg, transparent 38%, rgba(255,247,228,.10) 48%, transparent 58%);
+    pointer-events: none;
+  }
+  .poster__scan {
+    position: absolute; top: 7%; bottom: 7%; left: -30%; width: 22%; z-index: 4;
+    background: linear-gradient(90deg, transparent, rgba(255,248,232,.12) 50%, transparent);
+    transform: skewX(-8deg);
+    animation: scan 6.8s cubic-bezier(.4,0,.2,1) infinite;
+    pointer-events: none;
+  }
+  @keyframes scan {
+    0%, 48% { left: -30%; opacity: 0; }
+    54% { opacity: 1; }
+    80%, 100% { left: 108%; opacity: 0; }
+  }
+  .poster__top, .poster__bottom {
+    position: absolute; left: 0; right: 0; z-index: 4;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 6px 9px;
+    font: 500 7px/1 var(--font-mono); letter-spacing: .14em;
+    text-transform: uppercase; color: rgba(246,238,223,.72);
+  }
+  .poster__top { top: 0; border-bottom: 1px solid rgba(246,238,223,.16); }
+  .poster__bottom { bottom: 0; border-top: 1px solid rgba(246,238,223,.16); }
+  .poster__rec { display: inline-flex; align-items: center; gap: 5px; color: #F09A8E; }
+  .poster__rec::before {
+    content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(208,39,26,.5); animation: rec 2.6s ease-out infinite;
+  }
+  @keyframes rec {
+    0% { box-shadow: 0 0 0 0 rgba(208,39,26,.45); }
+    60%, 100% { box-shadow: 0 0 0 6px rgba(208,39,26,0); }
+  }
+
+  .sheet {
+    position: absolute; left: 8.5%; right: 8.5%; top: 8.2%; bottom: 9.4%;
+    z-index: 3;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 11px 12px 9px;
+    transform: rotate(-1.05deg);
+    box-shadow: 0 22px 38px rgba(0,0,0,.62), 0 1px 0 rgba(255,255,255,.35) inset;
+  }
+  .sheet::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    opacity: .5; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)' opacity='.35'/%3E%3C/svg%3E");
+  }
+  .sheet::after {
+    content: ""; position: absolute; inset: 5px; border: 1px solid rgba(20,18,15,.28); pointer-events: none;
+  }
+  .sheet__head {
+    display: flex; justify-content: space-between; gap: 8px;
+    padding-bottom: 5px; border-bottom: 1px solid var(--ink);
+    font: 700 6.2px/1.35 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+  }
+  .sheet__head span:last-child { text-align: right; }
+  .sheet__title {
+    margin-top: 7px;
+    font: 900 17px/.92 var(--font-sans);
+    letter-spacing: -.055em; text-transform: uppercase;
+  }
+  .sheet__title em { font-style: normal; color: var(--accent); }
+  .sheet__rows { margin-top: 7px; }
+  .sheet__row {
+    display: flex; align-items: baseline; gap: 6px;
+    padding: 3.2px 0; border-bottom: 1px dotted rgba(20,18,15,.34);
+    font: 500 5.9px/1.2 var(--font-mono); letter-spacing: .03em; text-transform: uppercase;
+  }
+  .sheet__row dt { color: var(--muted); white-space: nowrap; }
+  .sheet__row dd { margin: 0 0 0 auto; text-align: right; font-weight: 700; }
+  .sheet__sum {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+    margin-top: 6px; padding-top: 5px; border-top: 1.5px solid var(--ink);
+  }
+  .sheet__sum span { font: 500 5.6px/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .sheet__sum b { font: 700 15px/1 var(--font-mono); letter-spacing: -.05em; white-space: nowrap; }
+  .barcode {
+    margin-top: 6px; height: 21px;
+    background: repeating-linear-gradient(90deg,
+      var(--ink) 0 1px, transparent 1px 2px, var(--ink) 2px 4px, transparent 4px 5px,
+      var(--ink) 5px 6px, transparent 6px 9px, var(--ink) 9px 11px, transparent 11px 12px);
+  }
+  .sheet__code {
+    display: flex; justify-content: space-between; gap: 8px;
+    margin-top: 3px;
+    font: 500 5.3px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+  .sheet__fold {
+    position: absolute; top: 5px; bottom: 5px; left: 61%; width: 9px;
+    transform: translateX(-4px);
+    background: linear-gradient(90deg, transparent, rgba(20,18,15,.09) 45%, rgba(255,255,255,.55) 54%, transparent);
+    pointer-events: none;
+  }
+  .stamp {
+    position: absolute; right: 4.5%; bottom: 15%; z-index: 5;
+    transform: rotate(-8deg);
+    padding: 5px 8px 6px;
+    color: var(--accent);
+    border: 2.5px double currentColor;
+    background: rgba(237,231,219,.12);
+    mix-blend-mode: multiply;
+    opacity: .92;
+  }
+  .stamp::before {
+    content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image: radial-gradient(currentColor .7px, transparent .95px);
+    background-size: 3px 3px;
+  }
+  .stamp b { position: relative; display: block; font: 800 22px/.9 var(--font-mono); letter-spacing: .03em; }
+  .stamp span { position: relative; display: block; margin-top: 3px; font: 500 5.4px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+  .ink-ring {
+    position: absolute; z-index: 4; border: 1px solid rgba(208,39,26,.55); border-radius: 50%;
+    pointer-events: none;
+  }
+  .ink-ring--1 { width: 54%; aspect-ratio: 1; right: -4%; bottom: 1%; opacity: .35; }
+  .ink-ring--2 { width: 38%; aspect-ratio: 1; right: 2%; bottom: 8%; opacity: .5; border-width: 2px; }
+  .poster__play {
+    position: absolute; left: 9px; bottom: 27px; z-index: 6;
+    display: grid; place-items: center; width: 30px; height: 30px;
+    border: 1px solid rgba(246,238,223,.5); border-radius: 50%;
+  }
+  .poster__play::before {
+    content: ""; margin-left: 2px;
+    border-left: 7px solid rgba(246,238,223,.85);
+    border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent;
+  }
+  .poster__caption {
+    display: flex; justify-content: space-between; gap: 10px;
+    margin-top: 7px;
+    font: 500 7.5px/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+  .poster__caption b { color: var(--ink); font-weight: 700; }
+
+  /* ---------- полоса доказательств ---------- */
+  .hero__proof {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    margin-top: clamp(18px, 2.2vw, 30px);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .proof {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 9px 14px 10px;
+    border-left: 1px solid var(--rule);
+  }
+  .proof:first-child { border-left: 0; padding-left: 0; }
+  .proof b {
+    font: 700 clamp(22px, 2.6vw, 34px)/1 var(--font-mono);
+    letter-spacing: -.06em;
+  }
+  .proof span { font: 500 7.6px/1.3 var(--font-mono); letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+  .proof--accent b { color: var(--accent); }
+  .hero__foot {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 7px 0 9px;
+    font: 500 7.4px/1.3 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  }
+  .hero__foot .bc { flex: 1; height: 9px; max-width: 120px; background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 3px, var(--ink) 3px 4px, transparent 4px 6px); opacity: .5; }
+
+  /* ---------- секции ---------- */
+  .section {
+    position: relative;
+    padding: clamp(44px, 5.2vw, 78px) var(--gutter) clamp(40px, 4.6vw, 68px);
+    border-bottom: 1px solid var(--ink);
+  }
+  .sec-head {
+    position: relative;
+    display: grid; grid-template-columns: minmax(130px, .8fr) minmax(0, 2.4fr) minmax(140px, .8fr);
+    gap: clamp(16px, 3vw, 48px); align-items: end;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: clamp(24px, 3vw, 44px);
+  }
+  .sec-head::before {
+    content: attr(data-num);
+    position: absolute; right: 22%; bottom: -10px; z-index: 0;
+    font: 900 clamp(90px, 13vw, 190px)/.7 var(--font-sans);
+    letter-spacing: -.08em;
+    color: transparent; -webkit-text-stroke: 1px rgba(20,18,15,.16);
+    pointer-events: none;
+  }
+  .kicker {
+    position: relative; z-index: 1;
+    font-size: 9px; font-weight: 500; letter-spacing: .16em; line-height: 1.6; color: var(--muted);
+  }
+  .kicker b { display: block; color: var(--ink); font-weight: 700; font-size: 10px; }
+  .sec-head h2 {
+    position: relative; z-index: 1;
+    font: 900 clamp(30px, 4.2vw, 58px)/.94 var(--font-sans);
+    letter-spacing: -.055em; text-transform: uppercase;
+    max-width: 22ch;
+  }
+  .sec-head h2 em { font-style: normal; color: var(--accent); }
+  .aside {
+    position: relative; z-index: 1;
+    font-size: 8.2px; font-weight: 500; letter-spacing: .12em; line-height: 1.7; color: var(--muted);
+    text-align: right;
+  }
+  .aside b { color: var(--ink); }
+
+  /* ---------- маршрут ---------- */
+  .route { position: relative; }
+  .route__track {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 2px solid var(--ink);
+  }
+  .step {
+    position: relative;
+    padding: 14px 18px 4px;
+    border-left: 1px solid var(--rule);
+    min-width: 0;
+  }
+  .step:first-child { border-left: 0; padding-left: 0; }
+  .step::before {
+    content: ""; position: absolute; left: 0; top: -6px; width: 9px; height: 9px;
+    background: var(--accent); transform: rotate(45deg);
+  }
+  .step:first-child::before { left: 0; }
+  .step__top {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    font: 500 8px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  }
+  .step__top b { color: var(--ink); font-weight: 700; }
+  .step__num {
+    margin-top: 10px;
+    font: 900 clamp(34px, 4vw, 56px)/1 var(--font-sans);
+    letter-spacing: -.07em; color: transparent;
+    -webkit-text-stroke: 1px rgba(20,18,15,.4);
+  }
+  .step h3 {
+    margin-top: 4px;
+    font: 900 clamp(18px, 1.7vw, 24px)/1.02 var(--font-sans);
+    letter-spacing: -.04em; text-transform: uppercase;
+  }
+  .step p { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+  .step__mark {
+    display: inline-block; margin-top: 12px;
+    font: 500 7.6px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ochre); border-top: 1px solid var(--ochre); padding-top: 5px;
+  }
+  .route__note {
+    display: flex; justify-content: space-between; gap: 14px;
+    margin-top: 18px; padding-top: 8px; border-top: 1px solid var(--rule);
+    font: 500 8px/1.5 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* ---------- цифры ---------- */
+  .figures {
+    display: grid; grid-template-columns: 1.1fr .9fr 1fr 1fr;
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: clamp(22px, 2.8vw, 38px);
+  }
+  .figure {
+    padding: 0 18px 16px;
+    border-left: 1px solid var(--rule);
+  }
+  .figure:first-child { border-left: 0; padding-left: 0; }
+  .figure__num {
+    font: 700 clamp(58px, 7.6vw, 118px)/.86 var(--font-mono);
+    letter-spacing: -.075em;
+  }
+  .figure__num small { font-size: .27em; letter-spacing: -.02em; margin-left: .08em; vertical-align: .12em; }
+  .figure--accent .figure__num { color: var(--accent); }
+  .figure__unit {
+    margin-top: 8px;
+    font: 500 8px/1.5 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  }
+  .figure__unit b { color: var(--ink); display: block; font-size: 9px; }
+
+  /* индекс выдачи — тёмная вклейка */
+  .ledger {
+    position: relative;
+    margin-top: 14px;
+    background: var(--ink); color: var(--paper);
+    padding: clamp(18px, 2.4vw, 30px);
+    overflow: hidden;
+  }
+  .ledger::before {
+    content: ""; position: absolute; top: 0; left: 10px; right: 10px; height: 8px;
+    z-index: 2; pointer-events: none;
+    background-image: radial-gradient(circle at 7px 0, var(--paper) 0 4.2px, transparent 4.9px);
+    background-size: 14px 8px;
+    background-repeat: repeat-x;
+  }
+  .ledger::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(246,238,223,.05) .6px, transparent .9px);
+    background-size: 3px 3px;
+  }
+  .ledger__head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+    padding-bottom: 10px; border-bottom: 1px solid rgba(246,238,223,.34);
+    margin-bottom: 14px;
+  }
+  .ledger__head h3 {
+    font: 900 clamp(20px, 2.2vw, 30px)/1 var(--font-sans);
+    letter-spacing: -.04em; text-transform: uppercase;
+  }
+  .ledger__head h3 em { font-style: normal; color: var(--accent); }
+  .ledger__head span {
+    font: 500 8px/1.5 var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
+    color: rgba(246,238,223,.6); text-align: right;
+  }
+  .ledger__grid {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px; background: rgba(246,238,223,.18);
+    border: 1px solid rgba(246,238,223,.18);
+  }
+  .cell {
+    position: relative;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 92px; padding: 8px 9px 7px;
+    background: var(--ink);
+  }
+  .cell::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 54%;
+    z-index: 1;
+    background: linear-gradient(to top, rgba(20,18,15,.82), rgba(20,18,15,0));
+    pointer-events: none;
+  }
+  .cell::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26%;
+    z-index: 1;
+    background: linear-gradient(to bottom, rgba(20,18,15,.72), rgba(20,18,15,0));
+    pointer-events: none;
+  }
+  .cell__m { position: relative; z-index: 2; font: 500 7.4px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(246,238,223,.72); text-shadow: 0 1px 2px rgba(20,18,15,.9); }
+  .cell__v { position: relative; z-index: 2; font: 700 clamp(17px, 1.6vw, 22px)/1 var(--font-mono); letter-spacing: -.05em; }
+  .cell__v small { font-size: .48em; letter-spacing: 0; color: rgba(246,238,223,.55); margin-left: 2px; }
+  .cell__ink {
+    position: absolute; inset: 0; z-index: 0;
+    background-color: rgba(208,39,26,.05);
+    background-image: radial-gradient(var(--accent) calc(var(--o) * 58%), transparent calc(var(--o) * 62%));
+    background-size: 6px 6px;
+  }
+  .cell__ink::after { content: none; }
+  .ledger__foot {
+    display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    margin-top: 12px;
+    font: 500 7.8px/1.5 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(246,238,223,.55);
+  }
+  .ledger__foot b { color: var(--paper); }
+
+  /* ---------- продукты ---------- */
+  .products {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .product {
+    position: relative;
+    display: flex; flex-direction: column;
+    padding: 16px 20px 4px;
+    border-left: 1px solid var(--rule);
+    min-width: 0;
+  }
+  .product:first-child { border-left: 0; padding-left: 0; }
+  .product__head {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    font: 500 8px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  }
+  .product__stamp {
+    display: grid; place-items: center;
+    width: 30px; height: 30px;
+    color: var(--accent); border: 1.5px solid currentColor;
+    font: 800 9px/1 var(--font-mono); letter-spacing: -.02em;
+    transform: rotate(-4deg);
+  }
+  .product h3 {
+    margin-top: 12px;
+    font: 900 clamp(21px, 2.1vw, 30px)/.98 var(--font-sans);
+    letter-spacing: -.045em; text-transform: uppercase;
+  }
+  .product p { margin-top: 8px; font-size: 13.5px; line-height: 1.48; color: var(--ink-soft); }
+  .product ul {
+    margin: 12px 0 0; padding: 0; list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+  .product li {
+    display: flex; gap: 7px; align-items: baseline;
+    padding: 5px 0; border-bottom: 1px dotted var(--rule);
+    font: 500 9px/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+  }
+  .product li::before { content: "—"; color: var(--accent); }
+  .product a {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-top: auto; padding: 12px 0 14px;
+    font: 700 9px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
+    border-bottom: 2px solid var(--ink);
+  }
+  .product a:hover { color: var(--accent); border-color: var(--accent); }
+  .product a .arr { font-family: var(--font-sans); font-size: 16px; }
+  .cases {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+    margin-top: clamp(22px, 2.8vw, 38px);
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .case {
+    display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start;
+    background: var(--paper); padding: 14px 16px;
+  }
+  .case__tag {
+    font: 700 7px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid currentColor; padding: 4px 5px; white-space: nowrap;
+  }
+  .case p { font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+  .case p b { color: var(--ink); }
+
+  /* ---------- банки ---------- */
+  .banks__grid {
+    display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
+  }
+  .banks__lead { position: relative; }
+  .banks__big {
+    font: 900 clamp(90px, 12vw, 168px)/.8 var(--font-sans);
+    letter-spacing: -.08em; color: transparent;
+    -webkit-text-stroke: 1.5px var(--ink);
+    margin-bottom: 10px;
+  }
+  .banks__big sup { font: 700 12px var(--font-mono); color: var(--accent); -webkit-text-stroke: 0; letter-spacing: 0; vertical-align: super; }
+  .banks__lead p { font-size: 14px; line-height: 1.55; color: var(--ink-soft); max-width: 40ch; }
+  .banks__lead p + p { margin-top: 10px; }
+  .banks__lead b { color: var(--ink); }
+  .banks__note {
+    margin-top: 18px; padding-top: 10px; border-top: 1px solid var(--rule);
+    font: 500 8px/1.6 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  }
+  .banks__note b { color: var(--accent); }
+  .fan {
+    position: relative; height: 92px; margin-top: 18px;
+    display: flex; align-items: flex-end; justify-content: flex-start;
+  }
+  .fan i {
+    position: absolute; bottom: 0; left: 18px;
+    width: 34px; height: 78px;
+    background: var(--panel); border: 1px solid var(--ink);
+    transform-origin: 50% 100%;
+    box-shadow: 2px 2px 0 rgba(20,18,15,.1);
+  }
+  .fan i:nth-child(1) { transform: rotate(-42deg); }
+  .fan i:nth-child(2) { transform: rotate(-31deg); }
+  .fan i:nth-child(3) { transform: rotate(-21deg); }
+  .fan i:nth-child(4) { transform: rotate(-10deg); }
+  .fan i:nth-child(5) { transform: rotate(0deg); background: var(--accent); }
+  .fan i:nth-child(6) { transform: rotate(10deg); }
+  .fan i:nth-child(7) { transform: rotate(21deg); }
+  .fan i:nth-child(8) { transform: rotate(31deg); }
+  .fan i:nth-child(9) { transform: rotate(42deg); }
+
+  .bank-table { border-top: 2px solid var(--ink); }
+  .bank-row {
+    display: grid; grid-template-columns: 26px minmax(0, 1fr) 92px 64px;
+    gap: 10px; align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: .02em;
+  }
+  .bank-row--head {
+    padding: 6px 0 5px;
+    font-size: 7.4px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    border-bottom: 1px solid var(--ink);
+  }
+  .bank-row__i { color: var(--muted); font-size: 8px; }
+  .bank-row__name { font-weight: 700; font-family: var(--font-sans); font-size: 13px; letter-spacing: -.01em; }
+  .bank-row__limit, .bank-row__rate { text-align: right; font-variant-numeric: tabular-nums; }
+  .bank-row__rate { color: var(--accent); font-weight: 700; }
+  .bank-row:not(.bank-row--head):hover { background: var(--ink); color: var(--paper); }
+  .bank-row:not(.bank-row--head):hover .bank-row__i,
+  .bank-row:not(.bank-row--head):hover .bank-row__rate { color: var(--accent); }
+  .bank-table__foot {
+    display: flex; justify-content: space-between; gap: 10px;
+    padding-top: 6px;
+    font: 500 7.4px/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* ---------- сравнение ---------- */
+  .compare {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--ink);
+  }
+  .cmp { padding: clamp(18px, 2.4vw, 30px); background: var(--paper-deep); }
+  .cmp--us { position: relative; background: var(--accent-deep); color: var(--accent-ink); }
+  .cmp--us::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(20,18,15,.28) .7px, transparent 1px);
+    background-size: 3px 3px; opacity: .6; mix-blend-mode: multiply;
+  }
+  .cmp__kicker {
+    position: relative; z-index: 1;
+    font: 700 9px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase;
+  }
+  .cmp__big {
+    position: relative; z-index: 1;
+    font: 900 clamp(76px, 10vw, 146px)/.82 var(--font-sans);
+    letter-spacing: -.075em;
+  }
+  .cmp__big small {
+    display: block; margin-top: 6px;
+    font: 500 8.5px/1.3 var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cmp--us .cmp__big small { color: rgba(246,238,223,.78); }
+  .cmp ul {
+    position: relative; z-index: 1;
+    margin: 18px 0 0; padding: 0; list-style: none;
+    border-top: 1px solid currentColor;
+  }
+  .cmp li {
+    padding: 7px 0; border-bottom: 1px solid rgba(20,18,15,.22);
+    font-size: 12.5px; line-height: 1.45;
+  }
+  .cmp--us li { border-bottom-color: rgba(246,238,223,.3); }
+  .price {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px 34px; align-items: baseline;
+    margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ink);
+  }
+  .price__main {
+    font: 900 clamp(20px, 2.2vw, 30px)/1.05 var(--font-sans);
+    letter-spacing: -.04em; text-transform: uppercase;
+  }
+  .price__main em { font-style: normal; color: var(--accent); }
+  .price__note {
+    font: 500 8px/1.6 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+    max-width: 62ch;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    position: relative; overflow: hidden;
+    background: var(--ink); color: var(--paper);
+    padding: clamp(40px, 5vw, 74px) var(--gutter);
+    border-bottom: 1px solid var(--ink);
+  }
+  .cta::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(246,238,223,.06) .6px, transparent .9px);
+    background-size: 3px 3px;
+  }
+  .cta__ghost {
+    position: absolute; right: 2%; top: -8%;
+    font: 900 clamp(180px, 30vw, 460px)/1 var(--font-sans);
+    letter-spacing: -.1em; color: transparent;
+    -webkit-text-stroke: 1px rgba(246,238,223,.09);
+    pointer-events: none;
+  }
+  .cta__grid {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+    gap: clamp(26px, 4vw, 64px); align-items: end;
+  }
+  .cta .kicker { color: rgba(246,238,223,.55); }
+  .cta .kicker b { color: var(--accent); }
+  .cta h2 {
+    margin-top: 10px;
+    font: 900 clamp(30px, 4.4vw, 60px)/.95 var(--font-sans);
+    letter-spacing: -.055em; text-transform: uppercase;
+    max-width: 20ch;
+  }
+  .cta h2 em { font-style: normal; color: var(--accent); }
+  .cta__lede { margin-top: 14px; max-width: 46ch; font-size: 14px; line-height: 1.55; color: rgba(246,238,223,.72); }
+  .cta__form { display: grid; gap: 10px; }
+  .field { border-bottom: 1px solid rgba(246,238,223,.42); padding-bottom: 6px; }
+  .field label {
+    display: block; margin-bottom: 5px;
+    font: 500 7.4px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: rgba(246,238,223,.55);
+  }
+  .field input {
+    width: 100%; background: transparent; border: 0; outline: 0;
+    color: var(--paper);
+    font: 500 15px/1.2 var(--font-mono); letter-spacing: .04em;
+    padding: 2px 0;
+  }
+  .field input::placeholder { color: rgba(246,238,223,.3); text-transform: uppercase; font-size: 10px; letter-spacing: .12em; }
+  .cta__submit {
+    margin-top: 6px; min-height: 54px;
+    background: var(--accent); color: var(--accent-ink);
+    border: 1px solid var(--accent);
+    font: 700 10.5px var(--font-mono); letter-spacing: .14em; text-transform: uppercase;
+    cursor: pointer;
+    transition: background .16s linear, color .16s linear;
+  }
+  .cta__submit:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .cta__micro {
+    margin-top: 8px;
+    font: 500 7.4px/1.5 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(246,238,223,.45);
+  }
+
+  /* ---------- подвал ---------- */
+  .foot {
+    display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    padding: 12px var(--gutter) 18px;
+    font-size: 7.6px; font-weight: 500; letter-spacing: .1em; color: var(--muted);
+  }
+  .foot b { color: var(--ink); font-weight: 700; }
+
+  /* ---------- адаптив ---------- */
+  @media (max-width: 1180px) {
+    .banks__grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  }
+  @media (max-width: 980px) {
+    .nav { display: none; }
+    :root { --d1: clamp(60px, 12vw, 120px); --d2: clamp(36px, 7.4vw, 72px); --d3: clamp(42px, 7vw, 66px); }
+    .hero__grid { grid-template-columns: 1fr; }
+    .poster { margin: 10px auto 0; max-width: 460px; }
+    .hero__proof { grid-template-columns: repeat(2, 1fr); }
+    .proof:nth-child(3) { border-left: 0; padding-left: 0; }
+    .proof:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+    .route__track { grid-template-columns: repeat(2, 1fr); }
+    .step:nth-child(3) { border-left: 0; padding-left: 0; }
+    .step:nth-child(-n+2) { border-bottom: 1px solid var(--rule); padding-bottom: 16px; }
+    .products { grid-template-columns: 1fr; }
+    .product { border-left: 0; padding: 16px 0 0; border-top: 1px solid var(--rule); }
+    .product:first-child { border-top: 0; }
+    .product a { margin-top: 10px; }
+    .banks__grid { grid-template-columns: 1fr; }
+    .figures { grid-template-columns: repeat(2, 1fr); }
+    .figure:nth-child(3) { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 14px; }
+    .figure:nth-child(4) { border-top: 1px solid var(--rule); padding-top: 14px; }
+    .ledger__grid { grid-template-columns: repeat(4, 1fr); }
+    .cta__grid { grid-template-columns: 1fr; }
+    .hero__side { display: none; }
+    .banks__big { font-size: clamp(74px, 14vw, 120px); }
+  }
+  @media (max-width: 680px) {
+    :root { --gutter: 16px; }
+    .reg { display: none; }
+    .masthead { padding-block: 10px; }
+    .auth .inn { display: none; }
+    .formline { font-size: 6.8px; letter-spacing: .1em; }
+    .formline .mid { display: none; }
+    .hero { padding-top: 12px; }
+    .hero__eyebrow { font-size: 7.6px; letter-spacing: .12em; }
+    .h1-l1 { font-size: clamp(54px, 15.4vw, 74px); letter-spacing: -.06em; }
+    .h1-l2 { font-size: clamp(29px, 8.6vw, 40px); white-space: nowrap; line-height: .9; }
+    .h1-l2 .knock { display: block; width: max-content; margin: .06em 0 0; }
+    .h1-l3 { font-size: clamp(38px, 11vw, 54px); }
+    .hero__grid { gap: 18px; padding-top: 14px; }
+    .hero__lede { font-size: 14.5px; }
+    .hero__actions { gap: 10px; }
+    .btn { min-height: 46px; width: 100%; }
+    .poster { max-width: none; }
+    .poster__gate { aspect-ratio: 4 / 4.5; }
+    .poster__scan { display: none; }
+    .sheet { left: 6.5%; right: 6.5%; top: 7.5%; bottom: 9%; padding: 10px 11px 8px; }
+    .sheet__title { font-size: 16px; }
+    .stamp { display: none; }
+    .stamp-band {
+      display: block;
+      position: relative;
+      margin: 14px calc(var(--gutter) * -1) 0;
+      padding: 8px var(--gutter) 10px;
+      background: var(--accent); color: var(--accent-ink);
+      transform: rotate(-1.6deg);
+      overflow: hidden;
+    }
+    .stamp-band::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(20,18,15,.3) .7px, transparent 1px);
+      background-size: 3px 3px; mix-blend-mode: multiply; opacity: .55;
+    }
+    .stamp-band b { display: block; font: 900 15.4vw/.86 var(--font-sans); letter-spacing: -.04em; }
+    .stamp-band span { display: block; margin-top: 4px; font: 500 6.8px/1.3 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+    .hero__proof { grid-template-columns: 1fr 1fr; margin-top: 16px; }
+    .proof { padding: 8px 10px; }
+    .proof b { font-size: 22px; }
+    .proof span { font-size: 6.8px; }
+    .hero__foot { font-size: 6.6px; letter-spacing: .08em; }
+    .section { padding-top: 38px; padding-bottom: 34px; }
+    .sec-head {
+      grid-template-columns: 1fr; gap: 8px; align-items: start;
+      padding-bottom: 10px; margin-bottom: 20px;
+    }
+    .sec-head::before { display: none; }
+    .sec-head h2 { font-size: clamp(27px, 8.2vw, 36px); }
+    .aside { text-align: left; }
+    .route__track { grid-template-columns: 1fr; border-top-width: 1px; }
+    .step { border-left: 0; border-top: 1px solid var(--rule); padding: 12px 0 12px 22px; }
+    .step:first-child { border-top: 0; padding-top: 6px; }
+    .step::before { left: 2px; top: 16px; width: 7px; height: 7px; }
+    .step:first-child::before { top: 10px; }
+    .step__num { font-size: 38px; margin-top: 4px; }
+    .step h3 { font-size: 20px; }
+    .step p { font-size: 12.5px; }
+    .route__note { flex-direction: column; gap: 5px; }
+    .figures { grid-template-columns: 1fr 1fr; }
+    .figure { padding: 0 10px 12px; }
+    .figure__num { font-size: clamp(48px, 14vw, 66px); }
+    .figure__unit { font-size: 6.8px; }
+    .ledger { padding: 14px 12px; }
+    .ledger__head { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .ledger__head span { text-align: left; }
+    .ledger__grid { grid-template-columns: 1fr; }
+    .cell {
+      min-height: 0; flex-direction: row; align-items: center; justify-content: space-between;
+      padding: 8px 10px;
+    }
+    .cell__ink { top: 0; right: 0; left: 0; width: auto; height: auto; background-size: 5px 5px; opacity: .72; }
+    .cell__v { font-size: 17px; }
+    .ledger__foot { flex-direction: column; gap: 4px; }
+    .products { border-top-width: 1px; }
+    .product h3 { font-size: 24px; }
+    .cases { grid-template-columns: 1fr; }
+    .banks__big { font-size: 90px; }
+    .bank-row { grid-template-columns: 20px minmax(0, 1fr) 66px 48px; gap: 7px; font-size: 9px; }
+    .bank-row__name { font-size: 11.5px; }
+    .bank-row--head { font-size: 6.4px; }
+    .compare { grid-template-columns: 1fr; }
+    .cmp__big { font-size: clamp(70px, 23vw, 100px); }
+    .cmp { padding: 18px 16px; }
+    .price { grid-template-columns: 1fr; gap: 8px; }
+    .price__main { font-size: 20px; }
+    .cta { padding-block: 38px; }
+    .cta h2 { font-size: clamp(28px, 8.6vw, 38px); }
+    .cta__ghost { font-size: 210px; top: -2%; right: 0; }
+    .foot { flex-direction: column; gap: 5px; font-size: 6.8px; }
+  }
+  @media (min-width: 681px) { .stamp-band { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="fiber" aria-hidden="true"></div>
+<div class="moire" aria-hidden="true"></div>
+<div class="xerox" aria-hidden="true"></div>
+<div class="sheet-edge" aria-hidden="true"></div>
+
+<span class="reg reg--tl" aria-hidden="true"></span>
+<span class="reg reg--tr" aria-hidden="true"></span>
+<span class="reg reg--bl" aria-hidden="true"></span>
+<span class="reg reg--br" aria-hidden="true"></span>
+
+<header class="masthead">
+  <a class="brand" href="#top" aria-label="БГ-КРМ — банковские гарантии">
+    <span class="mark">БГ</span>
+    <span><b>БГ-КРМ</b><small>Гарантии · 44-ФЗ / 223-ФЗ</small></span>
+  </a>
+  <nav class="nav" aria-label="Основная навигация">
+    <a href="#products">Гарантия</a>
+    <a href="#products">Кредит</a>
+    <a href="#products">РКО</a>
+    <a href="#route">Как это работает</a>
+  </nav>
+  <div class="auth">
+    <span class="inn">ИНН · 10 цифр</span>
+    <a class="login" href="#cta">Проверить</a>
+  </div>
+</header>
+
+<div class="formline" aria-hidden="true">
+  <span>Форма БГ-47 <span class="dot">●</span> редакция 2026</span>
+  <span class="mid">Средний срок выдачи — <b>47 минут</b></span>
+  <span>Лист 01 / 06</span>
+</div>
+
+<main id="top">
+
+  <!-- ============ ЭКРАН 1 · ГЕРОЙ ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__side" aria-hidden="true">Банковская гарантия · кредит · РКО · 2026</div>
+
+    <div class="hero__grid">
+    <div class="hero__main">
+    <div class="hero__title">
+      <p class="hero__eyebrow">Гарантия · кредит · РКО под контракт</p>
+      <h1 id="hero-title">
+        <span class="h1-l1">Волокиту</span>
+        <span class="h1-l2">Берём <span class="knock">на себя</span></span>
+        <span class="h1-l3">вам — <span class="em">контракт.</span></span>
+      </h1>
+    </div>
+
+    <div class="stamp-band" aria-hidden="true">
+      <b>ОДОБРЕНО</b>
+      <span>БГ-КРМ · 07.12.2026 · 00:47 · демо</span>
+    </div>
+
+    <div class="hero__copy">
+        <p class="hero__lede">
+          Банковская гарантия под 44-ФЗ и 223-ФЗ. <b>Одна заявка уходит сразу в 9 банков</b>,
+          ответ — за 47 минут. Без залога, без отделения и без двух недель ожидания.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#cta">Проверить за 2 минуты <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#route">Смотреть маршрут</a>
+        </div>
+        <p class="hero__micro">Ответ — в течение 47 минут. Решение принимает банк. <span class="demo demo--ink">демо-срок</span></p>
+      </div>
+    </div>
+
+      <figure class="poster" aria-label="Постер: документ печатается и получает штамп">
+        <div class="poster__gate">
+          <div class="poster__sweep" aria-hidden="true"></div>
+          <span class="poster__scan" aria-hidden="true"></span>
+          <div class="poster__top">
+            <span class="poster__rec">REC · кадр 06,8 с</span>
+            <span>кроп 4:5 · 1440 × 810</span>
+          </div>
+
+          <article class="sheet" aria-label="Демонстрационный бланк банковской гарантии">
+            <div class="sheet__head">
+              <span>Банковская гарантия<br><b>БГ-2026 / 1187</b></span>
+              <span>07.12.2026<br>лист 1 / 1</span>
+            </div>
+            <h2 class="sheet__title">Гарантия <em>исполнения</em><br>обязательств</h2>
+            <dl class="sheet__rows">
+              <div class="sheet__row"><dt>Принципал</dt><dd>ООО «Северный кран»</dd></div>
+              <div class="sheet__row"><dt>Бенефициар</dt><dd>ГК «Мостстрой»</dd></div>
+              <div class="sheet__row"><dt>ИНН</dt><dd>7707 083 893</dd></div>
+              <div class="sheet__row"><dt>Контракт</dt><dd>№ 44-03 / 1187</dd></div>
+              <div class="sheet__row"><dt>Предмет</dt><dd>Исполнение работ</dd></div>
+              <div class="sheet__row"><dt>Срок</dt><dd>12 месяцев</dd></div>
+              <div class="sheet__row"><dt>Банк</dt><dd>Сбербанк</dd></div>
+            </dl>
+            <div class="sheet__sum">
+              <span>Сумма<br>гарантии</span>
+              <b class="tnum">41 700 000 ₽</b>
+            </div>
+            <div class="barcode" aria-hidden="true"></div>
+            <div class="sheet__code"><span>БГ-2026/1187 · 41700000</span><span>реестр ФНС</span></div>
+            <span class="sheet__fold" aria-hidden="true"></span>
+          </article>
+
+          <div class="stamp" aria-hidden="true">
+            <b>ОДОБРЕНО</b>
+            <span>БГ-КРМ · 07.12.2026 · 00:47</span>
+          </div>
+          <span class="ink-ring ink-ring--1" aria-hidden="true"></span>
+          <span class="ink-ring ink-ring--2" aria-hidden="true"></span>
+          <span class="poster__play" aria-hidden="true"></span>
+
+          <div class="poster__bottom">
+            <span>Печать · штамп · реестр</span>
+            <span>демо-документ</span>
+          </div>
+        </div>
+        <figcaption class="poster__caption">
+          <span><b>Кадр из ролика</b> · документ выходит из печати и получает штамп</span>
+          <span>06,8 с</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="hero__proof">
+      <div class="proof"><b class="tnum">9</b><span>банков в одной заявке</span></div>
+      <div class="proof proof--accent"><b class="tnum">00:47</b><span>средний срок · демо</span></div>
+      <div class="proof"><b class="tnum">0 ₽</b><span>залог</span></div>
+      <div class="proof"><b class="tnum">2,4 млрд ₽</b><span>выдано гарантий · демо</span></div>
+    </div>
+    <div class="hero__foot">
+      <span>БГ-КРМ · лист 01 / 06 · оттиск</span>
+      <span class="bc" aria-hidden="true"></span>
+      <span>Все цифры, ставки и документы — демонстрационные</span>
+    </div>
+  </section>
+
+  <!-- ============ ЭКРАН 2 · МАРШРУТ ============ -->
+  <section class="section route" id="route" aria-labelledby="route-title">
+    <div class="sec-head" data-num="02">
+      <div class="kicker">02 / Маршрут<b>47 минут · демо</b></div>
+      <h2 id="route-title">Четыре шага.<br>Один документ.</h2>
+      <div class="aside">От заявки<br>до реестра ФНС<br><span class="demo demo--ink">демо</span></div>
+    </div>
+
+    <div class="route__track">
+      <article class="step">
+        <div class="step__top"><span>00:00</span><b>ИНН</b></div>
+        <div class="step__num" aria-hidden="true">01</div>
+        <h3>Проверяем вас</h3>
+        <p>ИНН, выписка и опыт по контрактам подтягиваются сами. Две минуты — и профиль готов.</p>
+        <span class="step__mark">автоматически</span>
+      </article>
+      <article class="step">
+        <div class="step__top"><span>00:02</span><b>9 банков</b></div>
+        <div class="step__num" aria-hidden="true">02</div>
+        <h3>Заявка идёт во все</h3>
+        <p>Не в один банк по очереди, а сразу в девять. Каждый считает лимит и ставку под ваш контракт.</p>
+        <span class="step__mark">параллельно</span>
+      </article>
+      <article class="step">
+        <div class="step__top"><span>00:31</span><b>Отбор</b></div>
+        <div class="step__num" aria-hidden="true">03</div>
+        <h3>Сравниваем условия</h3>
+        <p>Лимит, ставка и срок — в одной таблице. Выбираете банк без звонков и «перезвоним».</p>
+        <span class="step__mark">без переговоров</span>
+      </article>
+      <article class="step">
+        <div class="step__top"><span>00:47</span><b>Документ</b></div>
+        <div class="step__num" aria-hidden="true">04</div>
+        <h3>Гарантия на руках</h3>
+        <p>Подпись УКЭП, документ уходит в реестр ФНС. Заказчик получает то, что обязан принять.</p>
+        <span class="step__mark">реестр ФНС</span>
+      </article>
+    </div>
+
+    <div class="route__note">
+      <span>Таймлайн — средний срок выдачи по портфелю</span>
+      <span>Срок зависит от банка, закупки и комплектности документов</span>
+      <span>Демо-данные</span>
+    </div>
+  </section>
+
+  <!-- ============ ЭКРАН 3 · ЦИФРЫ ============ -->
+  <section class="section" id="numbers" aria-labelledby="numbers-title">
+    <div class="sec-head" data-num="03">
+      <div class="kicker">03 / Цифры<b>демо-данные</b></div>
+      <h2 id="numbers-title">Что стоит<br>за 47 минутами.</h2>
+      <div class="aside">Средние<br>по портфелю</div>
+    </div>
+
+    <div class="figures">
+      <article class="figure">
+        <div class="figure__num tnum">9</div>
+        <div class="figure__unit"><b>банков в заявке</b>одна заявка — девять предложений</div>
+      </article>
+      <article class="figure figure--accent">
+        <div class="figure__num tnum">47<small>мин</small></div>
+        <div class="figure__unit"><b>средний срок · демо</b>от ИНН до записи в реестре</div>
+      </article>
+      <article class="figure">
+        <div class="figure__num tnum">0<small>₽</small></div>
+        <div class="figure__unit"><b>залог</b>обеспечение — сам контракт</div>
+      </article>
+      <article class="figure">
+        <div class="figure__num tnum">2,4<small>млрд</small></div>
+        <div class="figure__unit"><b>выдано гарантий · демо</b>объём через одну заявку</div>
+      </article>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger__head">
+        <h3>Индекс выдачи <em>· 2026</em></h3>
+        <span>тон ячейки = объём<br>млн ₽ · демо</span>
+      </div>
+      <div class="ledger__grid" role="list" aria-label="Индекс выдачи по месяцам, демонстрационные данные">
+        <div class="cell" role="listitem" style="--o:.35"><span class="cell__m">Янв</span><span class="cell__v tnum">138<small>млн</small></span><span class="cell__ink" aria-hidden="true"></span></div>
+        <div class="cell" role="listitem" style="--o:.28"><span class="cell__m">Фев</span><span class="cell__v tnum">112<small>млн</small></span><span class="cell__ink" aria-hidden="true"></span></div>
+        <div class="cell" role="listitem" style="--o:.41"><span class="cell__m">Мар</span><span class="cell__v tnum">164<small>млн</small></span><span class="cell__ink" aria-hidden="true"></span></div>
+        <div class="cell" role="listitem" style="--o:.37"><span class="cell__m">Апр</span><span class="cell__v tnum">149<small>млн</small></span><span class="cell__ink" aria-hidden="true"></span></div>
+        <div class="cell" role="listitem" style="--o:.48"><span class="cell__m">Май</span><span class="cell__v tnum">192<small>млн</small></span><span class="cell__ink" aria-hidden="true"></span></div>
+        <div class="cell" role="listitem" style="--o:.44"><span class="cell__m">Июн</span><span class="cell__v tnum">176<small>млн</small></span><span class="cell__ink" aria-hidden="true"></span></div>
+        <div class="cell" role="listitem" style="--o:.52"><span class="cell__m">Июл</span><span class="cell__v tnum">209<small>млн</small></span><span class="cell__ink" aria-hidden="true"></span></div>
+        <div class="cell" role="listitem" style="--o:.49"><span class="cell__m">Авг</span><span class="cell__v tnum">197<small>млн</small></span><span class="cell__ink" aria-hidden="true"></span></div>
+        <div class="cell" role="listitem" style="--o:.59"><span class="cell__m">Сен</span><span class="cell__v tnum">235<small>млн</small></span><span class="cell__ink" aria-hidden="true"></span></div>
+        <div class="cell" role="listitem" style="--o:.65"><span class="cell__m">Окт</span><span class="cell__v tnum">258<small>млн</small></span><span class="cell__ink" aria-hidden="true"></span></div>
+        <div class="cell" role="listitem" style="--o:.69"><span class="cell__m">Ноя</span><span class="cell__v tnum">275<small>млн</small></span><span class="cell__ink" aria-hidden="true"></span></div>
+        <div class="cell" role="listitem" style="--o:.74"><span class="cell__m">Дек</span><span class="cell__v tnum">295<small>млн</small></span><span class="cell__ink" aria-hidden="true"></span></div>
+      </div>
+      <div class="ledger__foot">
+        <span><b>47 минут</b> — от заявки до записи в реестре. Срок зависит от банка и закупки.</span>
+        <span>Цифры выдачи демонстрационные</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ЭКРАН 4 · ПРОДУКТЫ ============ -->
+  <section class="section" id="products" aria-labelledby="products-title">
+    <div class="sec-head" data-num="04">
+      <div class="kicker">04 / Продукты<b>под контракт</b></div>
+      <h2 id="products-title">Что закрываем.<br>Одним маршрутом.</h2>
+      <div class="aside">Ставки и сроки<br><span class="demo demo--ink">демо</span></div>
+    </div>
+
+    <div class="products">
+      <article class="product">
+        <div class="product__head">
+          <span>01 / Гарантия</span>
+          <span class="product__stamp">БГ</span>
+        </div>
+        <h3>Банковская гарантия</h3>
+        <p>Заявка, контракт, возврат аванса. Документ, который заказчик обязан принять, а вы — не выпрашивать.</p>
+        <ul>
+          <li>44-ФЗ и 223-ФЗ</li>
+          <li>9 банков в одной заявке</li>
+          <li>реестр ФНС</li>
+        </ul>
+        <a href="#cta"><span>Подобрать гарантию</span><span class="arr" aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="product">
+        <div class="product__head">
+          <span>02 / Кредит</span>
+          <span class="product__stamp">КР</span>
+        </div>
+        <h3>Кредит на исполнение</h3>
+        <p>Оборотка и тендерный кредит под подписанный контракт. Считаем платёж, подаём в девять банков, ведём до одобрения.</p>
+        <ul>
+          <li>на исполнение контракта</li>
+          <li>оборотный</li>
+          <li>без залога до 10 млн · демо</li>
+        </ul>
+        <a href="#cta"><span>Посчитать кредит</span><span class="arr" aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="product">
+        <div class="product__head">
+          <span>03 / РКО</span>
+          <span class="product__stamp">РКО</span>
+        </div>
+        <h3>Расчётный счёт</h3>
+        <p>Счёт для контракта, тендера и выплат. Открывается дистанционно, реквизиты — в день одобрения.</p>
+        <ul>
+          <li>открытие — 0 ₽</li>
+          <li>платежи по 44-ФЗ</li>
+          <li>без отделения</li>
+        </ul>
+        <a href="#cta"><span>Открыть счёт</span><span class="arr" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+
+    <div class="cases">
+      <div class="case">
+        <span class="case__tag">Пример · демо</span>
+        <p>Контракт на <b>18 млн ₽</b>. Обеспечение — 30%, это 5,4 млн ₽. Залога нет: гарантия выдана за 47 минут, контракт подписан в тот же день.</p>
+      </div>
+      <div class="case">
+        <span class="case__tag">Пример · демо</span>
+        <p>Подрядчик ждал кредит <b>12 дней</b> и рисковал сорвать поставку. Собрали заявку в 9 банков: одобрение за 2 дня, счёт открыт за 1.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ЭКРАН 5 · БАНКИ ============ -->
+  <section class="section" id="banks" aria-labelledby="banks-title">
+    <div class="sec-head" data-num="05">
+      <div class="kicker">05 / Банки<b>9 предложений</b></div>
+      <h2 id="banks-title">Девять банков.<br>Одна заявка.</h2>
+      <div class="aside">Лимиты и ставки<br><span class="demo demo--ink">демо</span></div>
+    </div>
+
+    <div class="banks__grid">
+      <div class="banks__lead">
+        <div class="banks__big" aria-hidden="true">9<sup>банков</sup></div>
+        <p>Вы не обходите банки по очереди. Заявка уходит во все девять сразу, а вы выбираете лучшее предложение по лимиту и ставке.</p>
+        <p><b>Пульт</b> — механика: одна заявка уходит в девять банков. Всё остальное — ваша гарантия.</p>
+        <div class="banks__note">
+          <b>Почему это про гарантии, а не про софт.</b> Банк видит готовый профиль и контракт, поэтому отвечает быстрее. Клиент видит девять ответов, а не девять отказов.
+        </div>
+        <div class="fan" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <div class="bank-table" role="table" aria-label="Демонстрационный список банков-партнёров">
+        <div class="bank-row bank-row--head" role="row">
+          <span class="bank-row__i" role="columnheader">№</span>
+          <span class="bank-row__name" role="columnheader">Банк</span>
+          <span class="bank-row__limit" role="columnheader">Лимит</span>
+          <span class="bank-row__rate" role="columnheader">Ставка</span>
+        </div>
+        <div class="bank-row" role="row"><span class="bank-row__i">01</span><span class="bank-row__name">Сбербанк</span><span class="bank-row__limit">41,7 млн ₽</span><span class="bank-row__rate">1,20%</span></div>
+        <div class="bank-row" role="row"><span class="bank-row__i">02</span><span class="bank-row__name">ВТБ</span><span class="bank-row__limit">38,0 млн ₽</span><span class="bank-row__rate">1,35%</span></div>
+        <div class="bank-row" role="row"><span class="bank-row__i">03</span><span class="bank-row__name">Газпромбанк</span><span class="bank-row__limit">35,5 млн ₽</span><span class="bank-row__rate">1,40%</span></div>
+        <div class="bank-row" role="row"><span class="bank-row__i">04</span><span class="bank-row__name">Альфа-Банк</span><span class="bank-row__limit">30,0 млн ₽</span><span class="bank-row__rate">1,45%</span></div>
+        <div class="bank-row" role="row"><span class="bank-row__i">05</span><span class="bank-row__name">Россельхозбанк</span><span class="bank-row__limit">28,4 млн ₽</span><span class="bank-row__rate">1,50%</span></div>
+        <div class="bank-row" role="row"><span class="bank-row__i">06</span><span class="bank-row__name">ПСБ</span><span class="bank-row__limit">25,0 млн ₽</span><span class="bank-row__rate">1,55%</span></div>
+        <div class="bank-row" role="row"><span class="bank-row__i">07</span><span class="bank-row__name">МКБ</span><span class="bank-row__limit">22,6 млн ₽</span><span class="bank-row__rate">1,60%</span></div>
+        <div class="bank-row" role="row"><span class="bank-row__i">08</span><span class="bank-row__name">Совкомбанк</span><span class="bank-row__limit">20,0 млн ₽</span><span class="bank-row__rate">1,70%</span></div>
+        <div class="bank-row" role="row"><span class="bank-row__i">09</span><span class="bank-row__name">Банк «Санкт-Петербург»</span><span class="bank-row__limit">18,5 млн ₽</span><span class="bank-row__rate">1,75%</span></div>
+        <div class="bank-table__foot"><span>Лимиты и ставки демонстрационные</span><span>9 / 9</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ЭКРАН 6 · СРАВНЕНИЕ ============ -->
+  <section class="section" id="compare" aria-labelledby="compare-title">
+    <div class="sec-head" data-num="06">
+      <div class="kicker">06 / Разница<b>во времени</b></div>
+      <h2 id="compare-title">Две недели<br>против 47 минут.</h2>
+      <div class="aside">Один контракт<br>два маршрута<br><span class="demo demo--ink">демо</span></div>
+    </div>
+
+    <div class="compare">
+      <div class="cmp">
+        <div class="cmp__kicker">Сам в банке</div>
+        <div class="cmp__big">≈ 14<small>дней, если сложится</small></div>
+        <ul>
+          <li>Отдельный пакет документов в каждый банк</li>
+          <li>Звонки, «перезвоним», очередь на подпись</li>
+          <li>Залог или обороты на счёте</li>
+          <li>Отказ — без объяснения и без альтернативы</li>
+        </ul>
+      </div>
+      <div class="cmp cmp--us">
+        <div class="cmp__kicker">С нами</div>
+        <div class="cmp__big">47<small>минут до документа</small></div>
+        <ul>
+          <li>Одна заявка — сразу в 9 банков</li>
+          <li>Ответы приходят параллельно, без звонков</li>
+          <li>Без залога: обеспечение — контракт</li>
+          <li>Отказ одного банка — не приговор, их девять</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="price">
+      <div class="price__main">Стоимость — <em>от 1,2%</em> от суммы гарантии.</div>
+      <p class="price__note">Платите только за выданную гарантию. Без залога, без абонентской платы и без «сопутствующих услуг». Ставка демонстрационная; условия определяет банк.</p>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta" id="cta" aria-labelledby="cta-title">
+    <div class="cta__ghost" aria-hidden="true">2</div>
+    <div class="cta__grid">
+      <div>
+        <div class="kicker">Проверка · 2 минуты<b>без визита</b></div>
+        <h2 id="cta-title">Проверить, сколько дадут <em>под контракт.</em></h2>
+        <p class="cta__lede">Введите ИНН — покажем лимит, ставку и срок по девяти банкам. Это ни к чему не обязывает.</p>
+      </div>
+      <div>
+        <form class="cta__form" onsubmit="return false;">
+          <div class="field">
+            <label for="inn">ИНН организации</label>
+            <input id="inn" name="inn" inputmode="numeric" maxlength="12" placeholder="10 цифр у компании, 12 у ИП" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="sum">Сумма гарантии, ₽</label>
+            <input id="sum" name="sum" inputmode="numeric" placeholder="Из извещения о закупке" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="term">Срок, до даты исполнения</label>
+            <input id="term" name="term" type="text" placeholder="ДД.ММ.ГГГГ" autocomplete="off">
+          </div>
+          <button class="cta__submit" type="submit">Проверить 9 банков →</button>
+        </form>
+        <p class="cta__micro">Демо-форма. Данные не отправляются. Решение принимает банк.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span><b>БГ-КРМ</b> · банковские гарантии · кредит · РКО</span>
+  <span>Макет 01 · кибер-бюрократия · v3</span>
+  <span>Все цифры, ставки, банки и документы — демонстрационные</span>
+  <span>2026</span>
+</footer>
+
+</body>
+</html>

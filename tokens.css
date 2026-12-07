@@ -1,0 +1,234 @@
+/* ============================================================
+   BG-CRM · Дизайн-токены
+   Три темы: cyber (кибер-бюрократия), atlas (швейцарский атлас),
+   terminal (тёмный терминал). Один акцент на тему.
+   ============================================================ */
+
+@font-face { font-family: 'BG Fallback Mono'; src: local('Courier New'); }
+
+:root {
+  /* ---------- Шрифты ---------- */
+  --font-mono: 'JetBrains Mono', 'BG Fallback Mono', ui-monospace, monospace;
+  --font-sans: 'Golos Text', 'Inter Tight', system-ui, sans-serif;
+  --font-grotesk: 'Inter Tight', 'Golos Text', system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-wide: 'Unbounded', 'Inter Tight', sans-serif;
+
+  /* ---------- Типографическая шкала (fluid 390 → 1440) ---------- */
+  --t-micro: 9.5px;
+  --t-2xs: 11px;
+  --t-xs: 12.5px;
+  --t-sm: 14px;
+  --t-base: 16.5px;
+  --t-md: 19px;
+  --t-lg: 24px;
+  --t-xl: clamp(30px, 2.4vw, 36px);
+  --t-2xl: clamp(38px, 3.4vw, 52px);
+  --t-3xl: clamp(52px, 6vw, 84px);
+  --t-4xl: clamp(64px, 8.6vw, 124px);
+  --t-mega: clamp(88px, 13vw, 190px);
+  --t-giga: clamp(120px, 20vw, 300px);
+
+  /* ---------- Трекинг ---------- */
+  --track-tight: -0.055em;
+  --track-snug: -0.025em;
+  --track-wide: 0.08em;
+  --track-wider: 0.16em;
+
+  /* ---------- Сетка и отступы (база 4) ---------- */
+  --gutter: clamp(20px, 4.2vw, 64px);
+  --col-gap: clamp(12px, 1.6vw, 24px);
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 40px;
+  --sp-9: 48px;
+  --sp-10: 56px;
+  --sp-11: 64px;
+  --sp-12: 80px;
+  --sp-13: 96px;
+  --sp-14: 120px;
+  --sp-15: 160px;
+  --sp-16: 200px;
+  --section-y: clamp(64px, 8vw, 128px);
+
+  /* ---------- Радиусы ---------- */
+  --r-0: 0px;
+  --r-1: 2px;
+  --r-2: 4px;
+  --r-pill: 999px;
+  --border-hair: 1px;
+  --border-bold: 2px;
+
+  /* ---------- Движение ---------- */
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.65, .05, .36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 720ms;
+
+  /* ---------- Слои ---------- */
+  --z-grain: 60;
+  --z-header: 30;
+  --z-overlay: 50;
+}
+
+/* ---------- Тема 1: кибер-бюрократия ---------- */
+[data-theme="cyber"] {
+  --paper: #ede7d9;
+  --paper-deep: #e3dccb;
+  --panel: #f4efe3;
+  --ink: #12110e;
+  --ink-soft: #33302a;
+  --muted: #6d6454;
+  --rule: #c3b8a3;
+  --rule-strong: #12110e;
+  --accent: #d0271a;
+  --accent-ink: #f7f2e5;
+  --selection: #d0271a;
+  --selection-ink: #f7f2e5;
+  --grain-opacity: .5;
+  --grain-blend: multiply;
+}
+
+/* ---------- Тема 2: швейцарский атлас ---------- */
+[data-theme="atlas"] {
+  --paper: #f2efe6;
+  --paper-deep: #e9e5d8;
+  --panel: #f8f5ed;
+  --ink: #14130f;
+  --ink-soft: #2c2a23;
+  --muted: #7a7462;
+  --rule: #cdc7b6;
+  --rule-strong: #14130f;
+  --accent: #1d4a3b;
+  --accent-ink: #f2efe6;
+  --selection: #1d4a3b;
+  --selection-ink: #f2efe6;
+  --grain-opacity: .38;
+  --grain-blend: multiply;
+}
+
+/* ---------- Тема 3: тёмный терминал ---------- */
+[data-theme="terminal"] {
+  --paper: #07080a;
+  --paper-deep: #0a0c0e;
+  --panel: #0d1013;
+  --panel-2: #111519;
+  --ink: #e9e7de;
+  --ink-soft: #b9b8b0;
+  --muted: #6f767a;
+  --rule: rgba(233, 231, 222, .13);
+  --rule-strong: rgba(233, 231, 222, .38);
+  --accent: #c6f24e;
+  --accent-ink: #07080a;
+  --selection: #c6f24e;
+  --selection-ink: #07080a;
+  --grain-opacity: .55;
+  --grain-blend: overlay;
+}
+
+/* ============================================================
+   Сброс и база
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-base);
+  line-height: 1.5;
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, p, figure, ul, ol, dl { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+img, svg { display: block; max-width: 100%; }
+::selection { background: var(--selection); color: var(--selection-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   Утилиты
+   ============================================================ */
+.mono { font-family: var(--font-mono); }
+.serif { font-family: var(--font-serif); }
+.wide { font-family: var(--font-wide); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  font-weight: 500;
+  letter-spacing: var(--track-wider);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+}
+
+.tnum { font-variant-numeric: tabular-nums lining-nums; }
+
+.hair { border: 0; border-top: var(--border-hair) solid var(--rule); }
+
+.container {
+  width: 100%;
+  max-width: none;
+  padding-inline: var(--gutter);
+}
+
+/* Зерно / фактура: одна SVG-текстура на весь проект */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Тонкие линии-волоски */
+.hairlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--rule) 0,
+    var(--rule) 1px,
+    transparent 1px,
+    transparent calc(100% / 6)
+  );
+  opacity: .35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
